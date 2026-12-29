@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-
+import AddTask from "./AddTask";
 export default function TaskList() {
     const [tasks, setTasks] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -30,6 +30,10 @@ export default function TaskList() {
             setLoading(false)
         }
     };
+
+    const handleTaskCreated = (newTask) => {
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+};
 
     const filteredTasks = tasks.filter((task) => {
     const matchesStatus =
@@ -72,6 +76,7 @@ return (
     <button onClick={() => setSelectedStatus("In Progress")}>In Progress</button>
     <button onClick={() => setSelectedStatus("Code Review")}>Code Review</button>
     <button onClick={() => setSelectedStatus("Completed")}>Completed</button>
+    <AddTask onTaskCreated={handleTaskCreated} />
 </div>
         {filteredTasks.map((task) => (
             <div key={task.id}>
