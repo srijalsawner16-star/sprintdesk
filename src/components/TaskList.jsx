@@ -6,6 +6,8 @@ export default function TaskList() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const [selectedStatus, setSelectedStatus] = useState("All");
+
     const fetchData = async () => {
         setError(true);
         setError("");
@@ -27,6 +29,8 @@ export default function TaskList() {
         }
     };
 
+    const filteredTask = selectedStatus === "All" ? tasks : tasks.filter((task)=>task.status === selectedStatus)
+
     useEffect(() => {
         fetchData();
     }, []);
@@ -38,8 +42,16 @@ if (error) return <p>{error}</p>;
 if (tasks.length === 0) return <p>No tasks found.</p>;
 
 return (
+
     <div className="taskList">
-        {tasks.map((task) => (
+        <div>
+    <button onClick={() => setSelectedStatus("All")}>All</button>
+    <button onClick={() => setSelectedStatus("Backlog")}>Backlog</button>
+    <button onClick={() => setSelectedStatus("In Progress")}>In Progress</button>
+    <button onClick={() => setSelectedStatus("Code Review")}>Code Review</button>
+    <button onClick={() => setSelectedStatus("Completed")}>Completed</button>
+</div>
+        {filteredTask.map((task) => (
             <div key={task.id}>
                 <h3>{task.title}</h3>
                 <h4>{task.assignee}</h4>
