@@ -8,6 +8,8 @@ export default function TaskList() {
 
     const [selectedStatus, setSelectedStatus] = useState("All");
 
+    const [searchTerm, setSearchTerm] = useState("");
+
     const fetchData = async () => {
         setError(true);
         setError("");
@@ -29,7 +31,15 @@ export default function TaskList() {
         }
     };
 
-    const filteredTask = selectedStatus === "All" ? tasks : tasks.filter((task)=>task.status === selectedStatus)
+    const filteredTasks = tasks.filter((task) => {
+    const matchesStatus =
+        selectedStatus === "All" || task.status === selectedStatus;
+
+    const matchesSearch =
+        task.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return matchesStatus && matchesSearch;
+});
 
     useEffect(() => {
         fetchData();
@@ -44,14 +54,26 @@ if (tasks.length === 0) return <p>No tasks found.</p>;
 return (
 
     <div className="taskList">
+        <input
+
+        type="text"
+        placeholder="Search tasks..."
+        value={searchTerm}
+        onChange={(e)=>setSearchTerm(e.target.value)}
+
+
+
+
+        />
         <div>
+
     <button onClick={() => setSelectedStatus("All")}>All</button>
     <button onClick={() => setSelectedStatus("Backlog")}>Backlog</button>
     <button onClick={() => setSelectedStatus("In Progress")}>In Progress</button>
     <button onClick={() => setSelectedStatus("Code Review")}>Code Review</button>
     <button onClick={() => setSelectedStatus("Completed")}>Completed</button>
 </div>
-        {filteredTask.map((task) => (
+        {filteredTasks.map((task) => (
             <div key={task.id}>
                 <h3>{task.title}</h3>
                 <h4>{task.assignee}</h4>
