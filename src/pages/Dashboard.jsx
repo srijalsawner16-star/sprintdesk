@@ -1,6 +1,5 @@
 
 import Header from "../components/Header";
-import MetricCard from "../components/MetricCard";
 import Sidebar from "../components/Sidebar";
 import TaskList from "../components/TaskList";
 export default function Dashboard() {
@@ -35,14 +34,7 @@ export default function Dashboard() {
                 <Header />
 
                 <div className="metrics-grid">
-                    {metrics.map((metric) => (
-                        <MetricCard
-                            key={metric.id}
-                            title={metric.title}
-                            value={metric.value}
-                            description={metric.description}
-                        />
-                    ))}
+
                     <TaskList />
                 </div>
             </main>
