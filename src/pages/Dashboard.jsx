@@ -2,7 +2,7 @@
 import Header from "../components/Header";
 import MetricCard from "../components/MetricCard";
 import Sidebar from "../components/Sidebar";
-
+import TaskList from "../components/TaskList";
 export default function Dashboard() {
     const metrics = [
         {
@@ -43,6 +43,7 @@ export default function Dashboard() {
                             description={metric.description}
                         />
                     ))}
+                    <TaskList />
                 </div>
             </main>
         </div>
