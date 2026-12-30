@@ -1,13 +1,6 @@
 {
   "tasks": [
     {
-      "id": 1,
-      "title": "Build dashboard UI",
-      "assignee": "Srajal Singh",
-      "priority": "High",
-      "status": "In Progress"
-    },
-    {
       "id": 2,
       "title": "Implement login page",
       "assignee": "Rahul Savi",
